@@ -1,0 +1,22 @@
+# dépendances et builds
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+# secrets : ne jamais versionner
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.vercel/
+# outils et éditeurs
+.DS_Store
+.idea/
+.vscode/
+*.log
