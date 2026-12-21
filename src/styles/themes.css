@@ -1,0 +1,44 @@
+/*
+ * Thèmes : chaque couleur est donnée en clair puis en sombre via light-dark().
+ * Le mode suit le système (color-scheme: light dark) sauf choix explicite.
+ * Contrastes vérifiés par tests/unit/themes.test.ts.
+ */
+:root { color-scheme: light dark; }
+:root[data-mode="clair"] { color-scheme: light; }
+:root[data-mode="sombre"] { color-scheme: dark; }
+
+[data-theme="ivoire"] {
+  --bg: light-dark(#F6F3EC, #151515);
+  --surface: light-dark(#FFFFFF, #212121);
+  --ink: light-dark(#1E1E1E, #F6F3EC);
+  --muted: light-dark(#5A5852, #C2BEB4);
+  --accent: light-dark(#1E1E1E, #F6F3EC);
+  --on-accent: light-dark(#F6F3EC, #151515);
+}
+
+[data-theme="ambre"] {
+  --bg: light-dark(#F6F1E7, #161412);
+  --surface: light-dark(#FFFFFF, #211E1B);
+  --ink: light-dark(#1F1D1B, #F6F1E7);
+  --muted: light-dark(#5E574F, #C4BAAB);
+  --accent: light-dark(#B04A12, #F0A25E);
+  --on-accent: light-dark(#FFFFFF, #161412);
+}
+
+[data-theme="cobalt"] {
+  --bg: light-dark(#F2F3EF, #121419);
+  --surface: light-dark(#FFFFFF, #1B1E26);
+  --ink: light-dark(#1B1D22, #F2F3EF);
+  --muted: light-dark(#555B66, #BAC0CC);
+  --accent: light-dark(#2A55C9, #9DB8F2);
+  --on-accent: light-dark(#FFFFFF, #121419);
+}
+
+[data-theme="sauge"] {
+  --bg: light-dark(#F3F3EA, #111815);
+  --surface: light-dark(#FFFFFF, #1A2420);
+  --ink: light-dark(#1C231F, #F3F3EA);
+  --muted: light-dark(#4F5C54, #B7C5BC);
+  --accent: light-dark(#2C6B4B, #8FCFA6);
+  --on-accent: light-dark(#FFFFFF, #111815);
+}

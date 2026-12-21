@@ -1,0 +1,23 @@
+---
+import { SITE } from "../config";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>{SITE.name} · Développeur web · {SITE.locality}</p>
+    <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <p>© {year} {SITE.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+  p { margin: 0; }
+  a { display: inline-block; min-height: 24px; }
+</style>
