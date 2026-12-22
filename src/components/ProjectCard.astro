@@ -1,0 +1,41 @@
+---
+import { liensDe, type Projet } from "../data/projets";
+
+interface Props {
+  projet: Projet;
+  /** Niveau du titre selon la page (h2 sur /projets/, h3 sur l'accueil). */
+  niveau: 2 | 3;
+  /** Lien du titre vers la page du projet. */
+  lienDetail?: boolean;
+}
+const { projet, niveau, lienDetail = false } = Astro.props;
+const Titre = niveau === 2 ? "h2" : "h3";
+const resume = projet.statut ? `${projet.resume} ${projet.statut}.` : projet.resume;
+---
+<li class="card" data-projet>
+  <Titre class="title">
+    {lienDetail ? <a href={`/projets/${projet.slug}/`}>{projet.titre}</a> : projet.titre}
+  </Titre>
+  <p>{resume}</p>
+  <p class="stack">{projet.stack.join(" · ")}</p>
+  <ul class="links">
+    {liensDe(projet).map((l) => (
+      <li><a href={l.href} rel="noopener noreferrer">{l.texte}</a></li>
+    ))}
+  </ul>
+</li>
+
+<style>
+  .card {
+    background: var(--surface);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .title { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .title a { color: var(--ink); }
+  p { margin: 0 0 0.75rem; color: var(--muted); }
+  .stack { font-size: 0.9rem; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  .links a { display: inline-block; min-height: 24px; }
+</style>

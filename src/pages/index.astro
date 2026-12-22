@@ -1,35 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProofCard from "../components/ProofCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { PROJETS } from "../data/projets";
 
 const technos = ["Angular", "React", "Next.js", "TypeScript", "Astro", "Node.js", "PHP", "SQL"];
 
-const projets = [
-  {
-    titre: "Kore A11Y",
-    resume: "Bibliothèque de composants React et Next.js accessibles et réutilisables.",
-    stack: "Next.js · React · TypeScript · Tailwind",
-    liens: [
-      { texte: "Démo de Kore A11Y", href: "https://kore-a11y-pierre.vercel.app/" },
-      { texte: "Code source de Kore A11Y", href: "https://github.com/ItsLok0/Kore-A11y" },
-    ],
-  },
-  {
-    titre: "URL Shortener",
-    resume: "Application fullstack de raccourcissement de liens, avec authentification et statistiques de clics.",
-    stack: "Node.js · Express · PostgreSQL · Prisma · Angular",
-    liens: [{ texte: "Code source de URL Shortener", href: "https://github.com/ItsLok0/url-shorten" }],
-  },
-  {
-    titre: "Mini Dashboard",
-    resume: "Tableau de bord à widgets (météo, tâches, citation) avec mode sombre. Première version en ligne, en cours.",
-    stack: "Angular · TypeScript · SCSS",
-    liens: [
-      { texte: "Démo de Mini Dashboard", href: "https://dashboard-pp-nine.vercel.app" },
-      { texte: "Code source de Mini Dashboard", href: "https://github.com/ItsLok0/Mini-Dashboard" },
-    ],
-  },
-];
 ---
 <BaseLayout
   title="Pierre Parent, développeur web front-end à Lille"
@@ -66,19 +42,9 @@ const projets = [
   <section class="container block" aria-labelledby="titre-projets">
     <h2 id="titre-projets">Projets</h2>
     <ul class="grid">
-      {projets.map((p) => (
-        <li class="card" data-projet>
-          <h3>{p.titre}</h3>
-          <p>{p.resume}</p>
-          <p class="stack">{p.stack}</p>
-          <ul class="links">
-            {p.liens.map((l) => (
-              <li><a href={l.href} rel="noopener noreferrer">{l.texte}</a></li>
-            ))}
-          </ul>
-        </li>
-      ))}
+      {PROJETS.map((p) => <ProjectCard projet={p} niveau={3} />)}
     </ul>
+    <p class="all"><a href="/projets/">Voir tous les projets en détail</a></p>
   </section>
 </BaseLayout>
 
@@ -122,15 +88,5 @@ const projets = [
     margin: 0;
     padding: 0;
   }
-  .card {
-    background: var(--surface);
-    border-radius: 1.25rem;
-    padding: 1.5rem;
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 10%, transparent);
-  }
-  .card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
-  .card p { margin: 0 0 0.75rem; color: var(--muted); }
-  .stack { font-size: 0.9rem; }
-  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
-  .links a { display: inline-block; min-height: 24px; }
+  .all { margin: 1.25rem 0 0; }
 </style>
