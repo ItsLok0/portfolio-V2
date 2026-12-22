@@ -98,3 +98,36 @@ test("les listes du header ont une flèche dessinée, centrée, avec une marge �
     expect(s.posY).toContain("50%");
   }
 });
+
+// Pourquoi : menu burger en petit format, accessible au clavier (WCAG 2.1.1, 4.1.2), sans saut au chargement.
+test.describe("menu burger mobile", () => {
+  test.use({ viewport: { width: 375, height: 700 } });
+
+  test("replié au chargement, s'ouvre au clavier, Échap ferme et rend le focus", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Menu principal" });
+    const bouton = page.getByRole("button", { name: "Menu" });
+    await expect(bouton).toHaveAttribute("aria-expanded", "false");
+    await expect(nav.getByRole("link", { name: "Projets" })).toBeHidden();
+    await bouton.focus();
+    await page.keyboard.press("Enter");
+    await expect(bouton).toHaveAttribute("aria-expanded", "true");
+    await expect(nav.getByRole("link", { name: "Projets" })).toBeVisible();
+    await expect(page.getByLabel("Thème")).toBeVisible();
+    const axe = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(axe.violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(bouton).toHaveAttribute("aria-expanded", "false");
+    await expect(bouton).toBeFocused();
+  });
+
+  test("sans JavaScript, la navigation reste visible", async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 700 } });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Menu principal" });
+    await expect(nav.getByRole("link", { name: "Projets" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
+    await ctx.close();
+  });
+});
