@@ -4,6 +4,8 @@ import { SITE_URL } from "./src/config.ts";
 
 export default defineConfig({
   site: SITE_URL,
-  integrations: [sitemap()],
-  build: { inlineStylesheets: "auto" },
+  integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
+  // CSP stricte : aucun script ni style en ligne, tout est servi depuis le site.
+  vite: { build: { assetsInlineLimit: 0 } },
+  build: { inlineStylesheets: "never" },
 });

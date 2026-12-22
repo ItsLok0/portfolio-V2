@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { PROJETS, liensDe, type Projet } from "../../data/projets";
+import { projectJsonLd } from "../../lib/jsonld";
 
 export const getStaticPaths = (() =>
   PROJETS.map((projet) => ({ params: { slug: projet.slug }, props: { projet } }))) satisfies GetStaticPaths;
@@ -16,6 +17,8 @@ const liens = liensDe(projet);
   title={`${projet.titre} : projet de Pierre Parent`}
   description={projet.resume}
   path={`/projets/${projet.slug}/`}
+  type="article"
+  jsonLd={[projectJsonLd(projet)]}
 >
   <article class="container page">
     <p class="back"><a href="/projets/">← Tous les projets</a></p>

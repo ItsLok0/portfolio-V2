@@ -1,0 +1,5 @@
+# Aucun robot n'est bloqué, y compris les robots des assistants d'IA.
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-pp-gamma.vercel.app/sitemap-index.xml
