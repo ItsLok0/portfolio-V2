@@ -28,8 +28,13 @@ test.describe("Lighthouse", () => {
           Object.entries(result?.lhr.categories ?? {}).map(([id, c]) => [id, c.score ?? 0]),
         );
         testInfo.annotations.push({ type: "scores", description: JSON.stringify(scores) });
+        // Mesures détaillées, utiles pour comprendre un score trop bas.
+        const audits = result?.lhr.audits ?? {};
+        const mesures = ["first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "speed-index"]
+          .map((id) => `${id}=${audits[id]?.displayValue ?? "?"}`)
+          .join(", ");
         for (const [categorie, score] of Object.entries(scores)) {
-          expect(score, categorie).toBeGreaterThanOrEqual(SEUIL);
+          expect(score, `${categorie} (${mesures})`).toBeGreaterThanOrEqual(SEUIL);
         }
       } finally {
         await browser.close();
