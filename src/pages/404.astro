@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page introuvable · Pierre Parent" description="Cette page n'existe pas ou a été déplacée." path="/404/">
+  <div class="container page">
+    <h1>Page introuvable</h1>
+    <p>Cette page n'existe pas ou a été déplacée.</p>
+    <p><a href="/">Retour à l'accueil</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(3rem, 8vw, 6rem); }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  a { display: inline-block; min-height: 24px; }
+</style>
