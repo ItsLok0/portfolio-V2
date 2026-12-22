@@ -7,3 +7,29 @@ export const SITE = {
   phone: "07 87 88 84 08",
   locality: "Lille",
 } as const;
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+/** Menu principal. « Travailler avec moi » sera ajouté avec sa page (tâche 8). */
+export const NAV: readonly NavItem[] = [
+  { label: "Accueil", href: "/" },
+  { label: "Parcours", href: "/parcours/" },
+  { label: "Projets", href: "/projets/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+export const THEMES = [
+  { value: "ivoire", label: "Ivoire" },
+  { value: "ambre", label: "Ambre" },
+  { value: "cobalt", label: "Cobalt" },
+  { value: "sauge", label: "Sauge" },
+] as const;
+
+export const MODES = [
+  { value: "systeme", label: "Selon le système" },
+  { value: "clair", label: "Clair" },
+  { value: "sombre", label: "Sombre" },
+] as const;

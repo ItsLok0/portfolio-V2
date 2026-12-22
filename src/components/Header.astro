@@ -1,0 +1,64 @@
+---
+import { NAV, SITE } from "../config";
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+
+/** Une entrée est courante si le chemin correspond exactement, ou commence par elle (hors accueil). */
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">{SITE.name}</a>
+    <nav aria-label="Menu principal">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeSwitcher />
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+  }
+  .brand { color: var(--ink); font-weight: 700; text-decoration: none; font-size: 1.125rem; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-block;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 999px;
+  }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+  /* Page courante : couleur ET soulignement, pas la couleur seule (RGAA 3.1). */
+  nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+</style>

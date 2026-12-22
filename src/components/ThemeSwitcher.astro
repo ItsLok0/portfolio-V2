@@ -1,0 +1,38 @@
+---
+import { MODES, THEMES } from "../config";
+---
+<!-- Masqué sans JavaScript : sans script, les choix ne pourraient pas s'appliquer. -->
+<div class="switcher" data-theme-switcher hidden>
+  <div class="field">
+    <label for="choix-theme">Thème</label>
+    <select id="choix-theme" name="theme">
+      {THEMES.map((t) => <option value={t.value}>{t.label}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="choix-mode">Affichage</label>
+    <select id="choix-mode" name="mode">
+      {MODES.map((m) => <option value={m.value}>{m.label}</option>)}
+    </select>
+  </div>
+</div>
+
+<script>
+  import { initThemeSwitcher } from "../scripts/theme";
+  initThemeSwitcher();
+</script>
+
+<style>
+  .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .switcher[hidden] { display: none; }
+  .field { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+  select {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--muted);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+</style>
