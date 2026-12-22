@@ -4,7 +4,7 @@
 /* Police de secours aux mesures d'Inter : évite le décalage de mise en page à l'arrivée d'Inter. */
 @font-face {
   font-family: "Inter Fallback";
-  src: local("Arial");
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
   size-adjust: 107.4%;
   ascent-override: 90.2%;
   descent-override: 22.48%;
