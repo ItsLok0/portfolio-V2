@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
-const PAGES = ["/parcours/"];
+const PAGES = ["/parcours/", "/projets/", "/projets/kore-a11y/", "/projets/url-shortener/", "/projets/mini-dashboard/"];
 
 for (const path of PAGES) {
   for (const mode of ["clair", "sombre"]) {

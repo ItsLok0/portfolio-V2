@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { PROJETS } from "../../data/projets";
+---
+<BaseLayout
+  title="Projets de Pierre Parent, développeur web"
+  description="Projets de Pierre Parent : Kore A11Y (composants accessibles React/Next.js), URL Shortener (Node.js, Angular), Mini Dashboard (Angular)."
+  path="/projets/"
+>
+  <div class="container page">
+    <h1>Projets</h1>
+    <p class="intro">Des projets personnels pour progresser et montrer comment je travaille : code typé, testé, accessible.</p>
+    <ul class="grid">
+      {PROJETS.map((p) => <ProjectCard projet={p} niveau={2} lienDetail />)}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(2.5rem, 6vw, 4rem); }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  .intro { max-width: 65ch; color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>
