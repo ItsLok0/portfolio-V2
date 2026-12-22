@@ -1,0 +1,10 @@
+# Pierre Parent
+
+> Développeur web front-end à Lille (Angular, React/Next.js, Astro). Sites rapides, accessibles dès la conception (RGAA), modifiables par le client. Disponible immédiatement, CDI, Hauts-de-France ou télétravail.
+
+## Pages
+
+- [Accueil](https://portfolio-pp-gamma.vercel.app/): présentation, preuves chiffrées et projets mis en avant.
+- [Parcours](https://portfolio-pp-gamma.vercel.app/parcours/): expériences, formations, compétences et langues.
+- [Projets](https://portfolio-pp-gamma.vercel.app/projets/): Kore A11Y, URL Shortener et Mini Dashboard.
+- [Contact](https://portfolio-pp-gamma.vercel.app/contact/): e-mail, téléphone, LinkedIn et GitHub.

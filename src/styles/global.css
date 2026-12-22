@@ -1,10 +1,20 @@
 @import "@fontsource-variable/inter";
 @import "./themes.css";
 
+/* Police de secours aux mesures d'Inter : évite le décalage de mise en page à l'arrivée d'Inter. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-family: "Inter Variable", system-ui, sans-serif;
+  font-family: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }

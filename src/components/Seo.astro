@@ -1,0 +1,28 @@
+---
+import { SITE } from "../config";
+import { absolute, serialize } from "../lib/jsonld";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article" | undefined;
+  jsonLd?: object[] | undefined;
+}
+const { title, description, path, type = "website", jsonLd = [] } = Astro.props;
+const url = absolute(path);
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href={url} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{jsonLd.map((data) => <script type="application/ld+json" set:html={serialize(data)} />)}

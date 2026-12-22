@@ -1,5 +1,8 @@
 // Applique le thème enregistré avant l'affichage (évite un flash de mauvais thème).
 (function () {
+  // Indique que JavaScript est actif avant le premier affichage : le sélecteur de thème
+  // réserve alors sa place tout de suite (pas de décalage de mise en page).
+  document.documentElement.classList.add("js");
   try {
     var t = localStorage.getItem("pp-theme");
     var m = localStorage.getItem("pp-mode");

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProofCard from "../components/ProofCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { PROJETS } from "../data/projets";
+import { personJsonLd, websiteJsonLd } from "../lib/jsonld";
 
 const technos = ["Angular", "React", "Next.js", "TypeScript", "Astro", "Node.js", "PHP", "SQL"];
 
@@ -11,6 +12,7 @@ const technos = ["Angular", "React", "Next.js", "TypeScript", "Astro", "Node.js"
   title="Pierre Parent, développeur web front-end à Lille"
   description="Développeur web front-end (Angular, React/Next.js, Astro) à Lille. Sites rapides, accessibles dès la conception (RGAA), modifiables par le client."
   path="/"
+  jsonLd={[personJsonLd(), websiteJsonLd()]}
 >
   <section class="container hero" aria-labelledby="titre-accueil">
     <p class="availability" data-disponibilite>Disponible immédiatement · CDI · Hauts-de-France ou télétravail</p>
