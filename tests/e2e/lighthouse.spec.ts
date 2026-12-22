@@ -33,8 +33,12 @@ test.describe("Lighthouse", () => {
         const mesures = ["first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "speed-index"]
           .map((id) => `${id}=${audits[id]?.displayValue ?? "?"}`)
           .join(", ");
+        const decalages = ((audits["layout-shifts"]?.details as { items?: { node?: { snippet?: string }; score?: number }[] } | undefined)?.items ?? [])
+          .map((i) => `${i.node?.snippet?.slice(0, 80) ?? "?"}:${i.score?.toFixed(3)}`)
+          .join(" | ");
+        if (decalages) testInfo.annotations.push({ type: "decalages", description: decalages });
         for (const [categorie, score] of Object.entries(scores)) {
-          expect(score, `${categorie} (${mesures})`).toBeGreaterThanOrEqual(SEUIL);
+          expect(score, `${categorie} (${mesures}; décalages: ${decalages})`).toBeGreaterThanOrEqual(SEUIL);
         }
       } finally {
         await browser.close();
