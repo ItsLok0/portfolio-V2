@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../config";
+---
+<BaseLayout
+  title="Contacter Pierre Parent, développeur web à Lille"
+  description="Contacter Pierre Parent, développeur web à Lille : e-mail, téléphone, LinkedIn et GitHub."
+  path="/contact/"
+>
+  <div class="container page">
+    <h1>Contact</h1>
+    <p class="intro">
+      Un poste à pourvoir, un site à créer ou des corrections d'accessibilité à faire ?
+      Écrivez-moi ou appelez-moi, je vous réponds rapidement.
+    </p>
+
+    <ul class="options">
+      <li class="card">
+        <h2>Par e-mail</h2>
+        <a class="button" href={`mailto:${SITE.email}`}>Écrire à {SITE.email}</a>
+      </li>
+      <li class="card">
+        <h2>Par téléphone</h2>
+        <a class="button" href={SITE.phoneHref}>Appeler le {SITE.phone}</a>
+      </li>
+    </ul>
+
+    <h2>Ailleurs sur le web</h2>
+    <ul class="links">
+      <li><a href={SITE.linkedin} rel="noopener noreferrer">Mon profil LinkedIn</a></li>
+      <li><a href={SITE.github} rel="noopener noreferrer">Mon GitHub</a></li>
+    </ul>
+
+    <p class="where">Basé à {SITE.locality}, disponible en métropole lilloise et en télétravail.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-block: clamp(2.5rem, 6vw, 4rem); }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+  .intro { max-width: 60ch; color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  h2 { font-size: 1.3rem; margin: 0 0 1rem; }
+  .button {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.6rem 1.25rem;
+    border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600;
+    text-decoration: none; overflow-wrap: anywhere;
+  }
+  .button:hover { text-decoration: underline; }
+  .links { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 0.5rem; }
+  .links a { display: inline-block; min-height: 24px; }
+  .where { color: var(--muted); margin: 0; }
+</style>
