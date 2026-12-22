@@ -83,3 +83,18 @@ test.describe("sans JavaScript", () => {
     await expect(page.locator("[data-theme-switcher]")).toBeHidden();
   });
 });
+
+// Non-régression : la flèche native débordait du champ (Safari). Les listes sont dessinées en CSS.
+test("les listes du header ont une flèche dessinée, centrée, avec une marge à droite", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Thème", "Affichage"]) {
+    const s = await page.getByLabel(name).evaluate((el) => {
+      const c = getComputedStyle(el);
+      return { appearance: c.appearance, padRight: parseFloat(c.paddingRight), height: el.getBoundingClientRect().height, posY: c.backgroundPositionY };
+    });
+    expect(s.appearance).toBe("none");
+    expect(s.padRight).toBeGreaterThanOrEqual(32);
+    expect(s.height).toBeGreaterThanOrEqual(44);
+    expect(s.posY).toContain("50%");
+  }
+});
