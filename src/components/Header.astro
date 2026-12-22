@@ -13,6 +13,11 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">{SITE.name}</a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="panneau-menu">
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-label">Menu</span>
+    </button>
+    <div class="menu-panel" id="panneau-menu">
     <nav aria-label="Menu principal">
       <ul>
         {NAV.map((item) => (
@@ -23,8 +28,14 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
       </ul>
     </nav>
     <ThemeSwitcher />
+    </div>
   </div>
 </header>
+
+<script>
+  import { initMenu } from "../scripts/menu";
+  initMenu();
+</script>
 
 <style>
   .site-header { border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
@@ -60,5 +71,51 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 2px;
+  }
+
+  .menu-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .menu-toggle { display: none; }
+
+  /* Menu burger : seulement avec JavaScript et en petit format. Sans JavaScript, le menu reste affiché. */
+  @media (max-width: 47.99em) {
+    :global(html.js) .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 1rem;
+      border: 1px solid var(--muted);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .menu-toggle:hover { border-color: var(--ink); }
+    /* Icône dessinée en CSS : trois barres, une croix quand le menu est ouvert. */
+    .menu-icon, .menu-icon::before, .menu-icon::after {
+      display: block;
+      width: 1.1rem;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .menu-icon { position: relative; }
+    .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+    .menu-icon::before { top: -6px; }
+    .menu-icon::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+    .menu-toggle[aria-expanded="true"] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+    :global(html.js) .menu-panel { flex-basis: 100%; flex-direction: column; align-items: stretch; }
+    :global(html.js) .menu-panel:not([data-open]) { display: none; }
+    :global(html.js) ul { flex-direction: column; }
+    :global(html.js) nav a { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; }
   }
 </style>
