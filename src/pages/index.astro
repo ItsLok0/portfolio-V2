@@ -1,10 +1,136 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE } from "../config";
+import ProofCard from "../components/ProofCard.astro";
+
+const technos = ["Angular", "React", "Next.js", "TypeScript", "Astro", "Node.js", "PHP", "SQL"];
+
+const projets = [
+  {
+    titre: "Kore A11Y",
+    resume: "Bibliothèque de composants React et Next.js accessibles et réutilisables.",
+    stack: "Next.js · React · TypeScript · Tailwind",
+    liens: [
+      { texte: "Démo de Kore A11Y", href: "https://kore-a11y-pierre.vercel.app/" },
+      { texte: "Code source de Kore A11Y", href: "https://github.com/ItsLok0/Kore-A11y" },
+    ],
+  },
+  {
+    titre: "URL Shortener",
+    resume: "Application fullstack de raccourcissement de liens, avec authentification et statistiques de clics.",
+    stack: "Node.js · Express · PostgreSQL · Prisma · Angular",
+    liens: [{ texte: "Code source de URL Shortener", href: "https://github.com/ItsLok0/url-shorten" }],
+  },
+  {
+    titre: "Mini Dashboard",
+    resume: "Tableau de bord à widgets (météo, tâches, citation) avec mode sombre. Première version en ligne, en cours.",
+    stack: "Angular · TypeScript · SCSS",
+    liens: [
+      { texte: "Démo de Mini Dashboard", href: "https://dashboard-pp-nine.vercel.app" },
+      { texte: "Code source de Mini Dashboard", href: "https://github.com/ItsLok0/Mini-Dashboard" },
+    ],
+  },
+];
 ---
-<BaseLayout title={`${SITE.name} : développeur web`} description="Portfolio de Pierre Parent, développeur web (en construction)." path="/">
-  <div class="container">
-    <h1>{SITE.name}</h1>
-    <p>Site en construction.</p>
-  </div>
+<BaseLayout
+  title="Pierre Parent, développeur web front-end à Lille"
+  description="Développeur web front-end (Angular, React/Next.js, Astro) à Lille. Sites rapides, accessibles dès la conception (RGAA), modifiables par le client."
+  path="/"
+>
+  <section class="container hero" aria-labelledby="titre-accueil">
+    <p class="availability" data-disponibilite>Disponible immédiatement · CDI · Hauts-de-France ou télétravail</p>
+    <h1 id="titre-accueil">Pierre Parent, développeur web front-end (Angular, React/Next.js, Astro)</h1>
+    <p class="lead">Sites rapides, accessibles dès la conception, modifiables par le client.</p>
+    <p class="intro">
+      Je développe des interfaces web depuis deux ans, avec l'accessibilité (RGAA) intégrée dès le départ :
+      reprise d'applications existantes, corrections et refontes conformes, sites sur mesure.
+    </p>
+    <h2 class="visually-hidden" id="titre-technos">Technologies</h2>
+    <ul class="technos" data-technos aria-labelledby="titre-technos">
+      {technos.map((t) => <li>{t}</li>)}
+    </ul>
+    <div class="cta" data-cta>
+      <a class="button primary" href="/parcours/">Voir mon parcours</a>
+      <a class="button secondary" href="/contact/">Me contacter</a>
+    </div>
+  </section>
+
+  <section class="container block" aria-labelledby="titre-resultats">
+    <h2 id="titre-resultats">Résultats concrets</h2>
+    <ul class="grid">
+      <ProofCard value="30 % → 62 %">Taux de conformité RGAA d'un logiciel métier, après mes corrections du code.</ProofCard>
+      <ProofCard value="81 %">Taux de conformité RGAA du site d'une mairie, intégré sur mesure.</ProofCard>
+      <ProofCard value="100 %">Score Lighthouse accessibilité de Kore A11Y, ma bibliothèque de composants.</ProofCard>
+    </ul>
+  </section>
+
+  <section class="container block" aria-labelledby="titre-projets">
+    <h2 id="titre-projets">Projets</h2>
+    <ul class="grid">
+      {projets.map((p) => (
+        <li class="card" data-projet>
+          <h3>{p.titre}</h3>
+          <p>{p.resume}</p>
+          <p class="stack">{p.stack}</p>
+          <ul class="links">
+            {p.liens.map((l) => (
+              <li><a href={l.href} rel="noopener noreferrer">{l.texte}</a></li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero { padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
+  .availability {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; max-width: 22ch; }
+  .lead { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--accent); font-weight: 600; }
+  .intro { margin: 0 0 1.5rem; max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
+  .technos { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
+  .technos li { padding: 0.3rem 0.85rem; border: 1px solid var(--muted); border-radius: 999px; font-size: 0.95rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .primary { background: var(--accent); color: var(--on-accent); }
+  .secondary { background: var(--surface); color: var(--ink); box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 10%, transparent); }
+  .button:hover { text-decoration: underline; }
+  .block { padding-block: 2rem; }
+  h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 1.25rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .card p { margin: 0 0 0.75rem; color: var(--muted); }
+  .stack { font-size: 0.9rem; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  .links a { display: inline-block; min-height: 24px; }
+</style>
