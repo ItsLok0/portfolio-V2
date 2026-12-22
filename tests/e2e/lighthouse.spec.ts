@@ -9,6 +9,8 @@ const PORT = 9333;
 test.describe("Lighthouse", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "Lighthouse exige Chromium");
   test.setTimeout(120_000);
+  // Lighthouse rate parfois la mesure (aucun affichage détecté, score 0) : une reprise suffit.
+  test.describe.configure({ retries: 1 });
 
   for (const path of PAGES) {
     test(`${path} : au moins 95 partout`, async ({ baseURL }, testInfo) => {

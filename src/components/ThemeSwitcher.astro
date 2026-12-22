@@ -25,6 +25,8 @@ import { MODES, THEMES } from "../config";
 <style>
   .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
   .switcher[hidden] { display: none; }
+  /* Avec JavaScript, affiché dès le premier rendu (classe posée par theme-init.js). */
+  :global(html.js) .switcher[hidden] { display: flex; }
   .field { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--muted); }
   /*
    * Liste dessinée par nos soins : la flèche native varie selon le navigateur
