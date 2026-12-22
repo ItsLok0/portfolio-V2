@@ -12,6 +12,17 @@ test("les en-têtes de sécurité sont envoyés", async ({ request }) => {
   expect(h["permissions-policy"]).toBeTruthy();
 });
 
+test("les fichiers générés sont mis en cache un an, les pages jamais figées", async ({ request, page }) => {
+  const urls: string[] = [];
+  page.on("request", (r) => (r.url().includes("/_astro/") ? urls.push(r.url()) : undefined));
+  await page.goto("/");
+  expect(urls.length).toBeGreaterThan(0);
+  for (const url of urls) {
+    expect((await request.get(url)).headers()["cache-control"], url).toContain("immutable");
+  }
+  expect((await request.get("/")).headers()["cache-control"]).toBeUndefined();
+});
+
 for (const path of PAGES) {
   test(`${path} : aucune violation de CSP, aucune ressource tierce`, async ({ page, baseURL }) => {
     const violations: string[] = [];
