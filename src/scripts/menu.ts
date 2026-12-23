@@ -27,6 +27,17 @@ export function initMenu(): void {
       button.focus();
     }
   });
+  // iOS Safari peut ignorer overflow: hidden : on bloque aussi le geste tactile hors du panneau,
+  // et dans le panneau tant qu'il n'a rien à faire défiler (sinon la page derrière bouge).
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (button.getAttribute("aria-expanded") !== "true") return;
+      const defilable = panel.scrollHeight > panel.clientHeight;
+      if (!(defilable && e.target instanceof Node && panel.contains(e.target))) e.preventDefault();
+    },
+    { passive: false },
+  );
   // Fermer en passant au grand format évite un état incohérent.
   mq.addEventListener("change", () => set(false));
 }
