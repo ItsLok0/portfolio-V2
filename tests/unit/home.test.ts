@@ -57,17 +57,17 @@ describe("page d'accueil", () => {
     for (const mot of ["aplim", "verneuil", "auchan", "audit", "certifi"]) expect(t).not.toContain(mot);
   });
 
-  it("présente les trois projets avec un lien seulement s'il existe", async () => {
+  it("présente les quatre projets avec un lien seulement s'il existe", async () => {
     const doc = await load();
     const titres = [...doc.querySelectorAll("[data-projet] h3")].map((h) => h.textContent?.trim());
-    expect(titres).toEqual(["Kore A11Y", "URL Shortener", "Mini Dashboard"]);
+    expect(titres).toEqual(["Template de site d'avocat", "Kore A11Y", "URL Shortener", "Mini Dashboard"]);
     expect(text(doc)).toContain("Première version en ligne, en cours");
     for (const a of doc.querySelectorAll("[data-projet] .links a")) {
       expect(a.getAttribute("href")).toMatch(/^https:\/\//);
       expect(a.textContent?.trim().length).toBeGreaterThan(0);
       expect(a.getAttribute("rel")).toBe("noopener noreferrer");
     }
-    const shortener = [...doc.querySelectorAll("[data-projet]")][1]!;
+    const shortener = [...doc.querySelectorAll("[data-projet]")][2]!;
     expect([...shortener.querySelectorAll(".links a")].map((a) => a.textContent?.trim())).toEqual(["Code source de URL Shortener"]);
   });
 

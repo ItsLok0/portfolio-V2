@@ -10,9 +10,21 @@ interface Props {
 }
 const { projet, niveau, lienDetail = false } = Astro.props;
 const Titre = niveau === 2 ? "h2" : "h3";
+const capture = projet.captures?.[0];
 const resume = projet.statut ? `${projet.resume} ${projet.statut}.` : projet.resume;
 ---
 <li class="card" data-projet>
+  {capture && (
+    <img
+      class="shot"
+      src={capture.src}
+      alt={capture.alt}
+      width={capture.largeur}
+      height={capture.hauteur}
+      loading="lazy"
+      decoding="async"
+    />
+  )}
   <Titre class="title">
     {lienDetail ? <a href={`/projets/${projet.slug}/`}>{projet.titre}</a> : projet.titre}
   </Titre>
@@ -32,6 +44,7 @@ const resume = projet.statut ? `${projet.resume} ${projet.statut}.` : projet.res
     padding: 1.5rem;
     box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 10%, transparent);
   }
+  .shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 0.75rem; margin: 0 0 1rem; border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
   .title { margin: 0 0 0.5rem; font-size: 1.25rem; }
   .title a { color: var(--ink); }
   p { margin: 0 0 0.75rem; color: var(--muted); }

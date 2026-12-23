@@ -4,7 +4,7 @@ import lighthouse from "lighthouse";
 // Seuil du plan : 95 minimum sur chaque catégorie (objectif 100).
 const SEUIL = 0.95;
 // Toutes les pages du site (la 404 est exclue : Lighthouse refuse une page en erreur HTTP).
-const PAGES = ["/", "/parcours/", "/projets/", "/projets/kore-a11y/", "/projets/url-shortener/", "/projets/mini-dashboard/", "/contact/"];
+const PAGES = ["/", "/parcours/", "/projets/", "/projets/template-avocat/", "/projets/kore-a11y/", "/projets/url-shortener/", "/projets/mini-dashboard/", "/contact/"];
 const PORT = 9333;
 
 test.describe("Lighthouse", () => {

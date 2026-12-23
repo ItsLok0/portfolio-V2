@@ -26,6 +26,17 @@ const liens = liensDe(projet);
     {projet.statut && <p class="status">{projet.statut}</p>}
     <p class="lead">{projet.description}</p>
 
+    {projet.captures && (
+      <div class="shots" data-captures>
+        {projet.captures.map((c) => (
+          <figure>
+            <img src={c.src} alt={c.alt} width={c.largeur} height={c.hauteur} loading="lazy" decoding="async" />
+            <figcaption>{c.legende}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+
     <h2 id="titre-technos">Technologies</h2>
     <ul class="tags" aria-labelledby="titre-technos">
       {projet.stack.map((t) => <li>{t}</li>)}
@@ -56,6 +67,11 @@ const liens = liensDe(projet);
   h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.5rem; }
   .status { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--surface); font-weight: 600; }
   .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 2rem; }
+  .shots { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: start; margin: 0 0 1rem; }
+  @media (max-width: 40em) { .shots { grid-template-columns: 1fr; } .shots figure:last-child { max-width: 16rem; } }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 0.75rem; border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
+  figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
   h2 { font-size: 1.4rem; margin: 2rem 0 0.75rem; }
   .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
   .tags li { padding: 0.3rem 0.85rem; border: 1px solid var(--muted); border-radius: 999px; font-size: 0.95rem; }

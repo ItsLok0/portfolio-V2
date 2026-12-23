@@ -19,9 +19,53 @@ export interface Projet {
   points: string[];
   demo?: string;
   code?: string;
+  /** Captures de la démo en ligne (fichiers de `public/`). */
+  captures?: Capture[];
+}
+
+export interface Capture {
+  src: string;
+  /** Texte alternatif décrivant ce que l'on voit. */
+  alt: string;
+  largeur: number;
+  hauteur: number;
+  /** Légende affichée sur la page du projet. */
+  legende: string;
 }
 
 export const PROJETS: Projet[] = [
+  {
+    slug: "template-avocat",
+    titre: "Template de site d'avocat",
+    resume: "Site vitrine pour cabinet d'avocat (démo) : modèle rapide et accessible dès la conception, développé avec Astro.",
+    statut: "Démo avec un cabinet fictif",
+    stack: ["Astro", "TinaCMS"],
+    description:
+      "Modèle de site rapide et accessible dès la conception, développé avec Astro. Le cabinet est fictif et le projet est personnel : aucun contenu ne vient d'un client. Les textes sont modifiables sans toucher au code, grâce à TinaCMS.",
+    points: [
+      "Développé avec Astro, pour un site rapide à charger.",
+      "Textes modifiables par le client avec TinaCMS, sans toucher au code.",
+      "Pensé pour l'accessibilité dès la conception.",
+      "Cabinet fictif (Cabinet Varenne, à Lyon) : projet personnel, aucune donnée réelle.",
+    ],
+    demo: "https://demo-template-avocat.pierre-parent2020.workers.dev/",
+    captures: [
+      {
+        src: "/images/projets/template-avocat-bureau.webp",
+        alt: "Page d'accueil du Cabinet Varenne sur ordinateur : bandeau d'horaires, menu, titre « Le droit, dit clairement » et trois cartes de choix.",
+        largeur: 1280,
+        hauteur: 800,
+        legende: "Accueil sur ordinateur",
+      },
+      {
+        src: "/images/projets/template-avocat-mobile.webp",
+        alt: "Page d'accueil du Cabinet Varenne sur mobile : horaires, bouton Menu, titre « Le droit, dit clairement » et première carte de choix.",
+        largeur: 780,
+        hauteur: 1688,
+        legende: "Accueil sur mobile",
+      },
+    ],
+  },
   {
     slug: "kore-a11y",
     titre: "Kore A11Y",
