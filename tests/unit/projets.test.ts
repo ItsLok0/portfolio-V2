@@ -17,6 +17,21 @@ describe("données projets", () => {
     ]);
   });
 
+  it("présente le template avocat en premier, avec démo, sans lien de code inventé", () => {
+    const p = PROJETS[0]!;
+    expect(p.slug).toBe("template-avocat");
+    expect(liensDe(p).map((l) => l.texte)).toEqual(["Démo de Template de site d'avocat"]);
+    expect(p.description).toContain("fictif");
+    expect(p.description).toContain("TinaCMS");
+  });
+
+  it("donne un texte alternatif à chaque capture", () => {
+    for (const c of PROJETS.flatMap((p) => p.captures ?? [])) {
+      expect(c.alt.length).toBeGreaterThan(20);
+      expect(c.src).toMatch(/^\/images\/projets\/.+\.webp$/);
+    }
+  });
+
   it("attribue Prisma et PostgreSQL à URL Shortener seulement", () => {
     for (const p of PROJETS) {
       const a = p.stack.join(" ") + p.description + p.points.join(" ");
@@ -66,6 +81,21 @@ describe("page d'un projet", () => {
     const liens = [...doc.querySelectorAll("[data-liens] a")];
     expect(liens.map((a) => a.textContent?.trim())).toEqual(["Démo de Kore A11Y", "Code source de Kore A11Y"]);
     for (const a of liens) expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+
+  it("template-avocat : affiche ses deux captures avec alt, dimensions et légende", async () => {
+    const doc = (await detail("template-avocat")).window.document;
+    const imgs = [...doc.querySelectorAll("[data-captures] img")];
+    expect(imgs).toHaveLength(2);
+    for (const i of imgs) {
+      expect(i.getAttribute("alt")?.length).toBeGreaterThan(20);
+      expect(i.getAttribute("width")).toBeTruthy();
+      expect(i.getAttribute("height")).toBeTruthy();
+    }
+    expect([...doc.querySelectorAll("figcaption")].map((f) => f.textContent)).toEqual([
+      "Accueil sur ordinateur",
+      "Accueil sur mobile",
+    ]);
   });
 
   it("propose un retour à la liste des projets", async () => {
