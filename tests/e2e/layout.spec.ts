@@ -183,3 +183,33 @@ test.describe("menu burger tactile", () => {
     expect(annule).toBe(true);
   });
 });
+
+// Pourquoi : page défilée puis menu ouvert, le bouton de fermeture doit rester visible et utilisable (WCAG 2.4.11).
+for (const taille of [
+  { nom: "téléphone", width: 375, height: 700 },
+  { nom: "petit écran", width: 320, height: 480 },
+  { nom: "paysage", width: 700, height: 320 },
+]) {
+  test(`page défilée, menu ouvert : le bouton de fermeture reste visible (${taille.nom})`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: taille.width, height: taille.height } });
+    const page = await ctx.newPage();
+    await page.goto("/parcours/");
+    await page.evaluate(() => window.scrollTo(0, 800));
+    const avant = await page.evaluate(() => [window.scrollY, document.documentElement.scrollHeight]);
+    const bouton = page.getByRole("button", { name: "Menu" });
+    const b = (await bouton.boundingBox())!;
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await expect(bouton).toHaveAttribute("aria-expanded", "true");
+    const box = (await bouton.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(taille.height);
+    expect(box.x + box.width).toBeLessThanOrEqual(taille.width);
+    // Le bouton est bien celui qui reçoit le clic (rien ne le recouvre).
+    expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("button")?.className ?? "", [box.x + 10, box.y + 10])).toContain("menu-toggle");
+    expect(await page.evaluate(() => [window.scrollY, document.documentElement.scrollHeight])).toEqual(avant);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(bouton).toHaveAttribute("aria-expanded", "false");
+    expect(await page.evaluate(() => window.scrollY)).toBe(800);
+    await ctx.close();
+  });
+}
