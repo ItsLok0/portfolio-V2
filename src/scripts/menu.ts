@@ -9,6 +9,8 @@ export function initMenu(): void {
   const mq = window.matchMedia(MOBILE);
 
   const set = (open: boolean) => {
+    // La barre passe en position fixe à l'ouverture : on garde la place de l'en-tête.
+    if (header) header.style.minHeight = open ? `${header.offsetHeight}px` : "";
     button.setAttribute("aria-expanded", String(open));
     panel.toggleAttribute("data-open", open);
     document.documentElement.toggleAttribute("data-menu-open", open);

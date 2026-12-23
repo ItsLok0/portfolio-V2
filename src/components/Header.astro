@@ -133,6 +133,19 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
       background: var(--bg);
     }
     :global(html.js) .menu-panel:not([data-open]) { display: none; }
+    /*
+     * Menu ouvert : la barre (marque et bouton) passe en position fixe. Un sticky peut être
+     * décroché par le verrou de défilement (iOS Safari) et le bouton de fermeture disparaître.
+     * La hauteur de l'en-tête est conservée par le script pour que la page ne saute pas.
+     */
+    :global(html[data-menu-open]) .header-inner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: auto;
+      background: var(--bg);
+    }
     /* Page figée derrière le menu ouvert. */
     :global(html[data-menu-open]), :global(html[data-menu-open] body) { overflow: hidden; }
     :global(html.js) ul { flex-direction: column; }
