@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import Home from "../../src/pages/index.astro";
+import { PROJETS } from "../../src/data/projets";
 import { renderPage, runAxe } from "./helpers";
 
 const load = async () => (await renderPage(Home)).window.document;
@@ -61,13 +62,19 @@ describe("page d'accueil", () => {
     const titres = [...doc.querySelectorAll("[data-projet] h3")].map((h) => h.textContent?.trim());
     expect(titres).toEqual(["Kore A11Y", "URL Shortener", "Mini Dashboard"]);
     expect(text(doc)).toContain("Première version en ligne, en cours");
-    for (const a of doc.querySelectorAll("[data-projet] a")) {
+    for (const a of doc.querySelectorAll("[data-projet] .links a")) {
       expect(a.getAttribute("href")).toMatch(/^https:\/\//);
       expect(a.textContent?.trim().length).toBeGreaterThan(0);
       expect(a.getAttribute("rel")).toBe("noopener noreferrer");
     }
     const shortener = [...doc.querySelectorAll("[data-projet]")][1]!;
-    expect([...shortener.querySelectorAll("a")].map((a) => a.textContent?.trim())).toEqual(["Code source de URL Shortener"]);
+    expect([...shortener.querySelectorAll(".links a")].map((a) => a.textContent?.trim())).toEqual(["Code source de URL Shortener"]);
+  });
+
+  it("renvoie le titre de chaque projet vers sa fiche", async () => {
+    const doc = await load();
+    const hrefs = [...doc.querySelectorAll("[data-projet] h3 a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(PROJETS.map((p) => `/projets/${p.slug}/`));
   });
 
   it("garde une hiérarchie de titres sans saut (h1 puis h2 puis h3)", async () => {
