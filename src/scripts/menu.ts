@@ -5,12 +5,19 @@ export function initMenu(): void {
   const button = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const panel = document.getElementById("panneau-menu");
   if (!button || !panel) return;
+  const header = button.closest("header");
   const mq = window.matchMedia(MOBILE);
 
   const set = (open: boolean) => {
     button.setAttribute("aria-expanded", String(open));
     panel.toggleAttribute("data-open", open);
+    document.documentElement.toggleAttribute("data-menu-open", open);
+    // Le reste de la page est inerte : ni clavier ni lecteur d'écran derrière le menu.
+    for (const el of document.body.children) {
+      if (el !== header && el.tagName !== "SCRIPT") (el as HTMLElement).inert = open;
+    }
   };
+  
   // Replié par défaut en CSS (html.js) : aucun saut au chargement.
 
   button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));

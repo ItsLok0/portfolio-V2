@@ -131,3 +131,34 @@ test.describe("menu burger mobile", () => {
     await ctx.close();
   });
 });
+
+// Pourquoi : en-tête fixe, menu ouvert plein écran, page figée et inerte derrière (WCAG 2.1.1, 2.4.11).
+test("l'en-tête reste en haut au défilement", async ({ page }) => {
+  await page.goto("/projets/");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  const top = await page.locator(".site-header").evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBe(0);
+});
+
+test.describe("menu burger plein écran", () => {
+  test.use({ viewport: { width: 375, height: 700 } });
+
+  test("ouvert : couvre la page, bloque le défilement, rend le reste inerte", async ({ page }) => {
+    await page.goto("/projets/");
+    await page.evaluate(() => window.scrollTo(0, 300));
+    expect(await page.evaluate(() => window.scrollY)).toBe(300);
+    const bouton = page.getByRole("button", { name: "Menu" });
+    // Clic à la souris : locator.click() fait défiler la page vers la position d'origine du bouton fixe.
+    const b = (await bouton.boundingBox())!;
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    const panneau = page.locator("#panneau-menu");
+    const box = await panneau.boundingBox();
+    expect(box).toMatchObject({ x: 0, y: 0, width: 375, height: 700 });
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("hidden");
+    expect(await page.locator("main").evaluate((el) => (el as HTMLElement).inert)).toBe(true);
+    await page.keyboard.press("Escape");
+    expect(await page.locator("main").evaluate((el) => (el as HTMLElement).inert)).toBe(false);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe("visible");
+    expect(await page.evaluate(() => window.scrollY)).toBe(300);
+  });
+});
