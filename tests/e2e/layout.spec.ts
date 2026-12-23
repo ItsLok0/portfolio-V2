@@ -162,3 +162,24 @@ test.describe("menu burger plein écran", () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(300);
   });
 });
+
+// Pourquoi : un geste tactile ne doit pas faire défiler la page derrière le menu ouvert (WebKit compris).
+test.describe("menu burger tactile", () => {
+  test.use({ viewport: { width: 375, height: 700 }, hasTouch: true, isMobile: true });
+
+  test("un geste tactile ne fait pas défiler la page derrière le menu ouvert", async ({ page, context }) => {
+    await page.goto("/parcours/");
+    await page.getByRole("button", { name: "Menu" }).tap();
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Input.synthesizeScrollGesture", { x: 200, y: 600, yDistance: -400, gestureSourceType: "touch" });
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    // touchmove annulé quand le panneau n'a rien à défiler
+    const annule = await page.evaluate(() => {
+      const ev = new TouchEvent("touchmove", { cancelable: true, bubbles: true });
+      document.body.dispatchEvent(ev);
+      return ev.defaultPrevented;
+    });
+    expect(annule).toBe(true);
+  });
+});

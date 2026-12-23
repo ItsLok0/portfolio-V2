@@ -134,7 +134,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     }
     :global(html.js) .menu-panel:not([data-open]) { display: none; }
     /* Page figée derrière le menu ouvert. */
-    :global(html[data-menu-open]) { overflow: hidden; }
+    :global(html[data-menu-open]), :global(html[data-menu-open] body) { overflow: hidden; }
     :global(html.js) ul { flex-direction: column; }
     :global(html.js) nav a { display: block; }
   }
