@@ -70,6 +70,10 @@ describe("page d'accueil", () => {
     expect([...shortener.querySelectorAll("a")].map((a) => a.textContent?.trim())).toEqual(["Code source de URL Shortener"]);
   });
 
+  it("ne promet pas de refontes « conformes »", async () => {
+    expect(text(await load())).not.toMatch(/refontes? conformes/i);
+  });
+
   it("garde une hiérarchie de titres sans saut (h1 puis h2 puis h3)", async () => {
     const doc = await load();
     const levels = [...doc.querySelectorAll("main h1, main h2, main h3")].map((h) => Number(h.tagName[1]));

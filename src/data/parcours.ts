@@ -19,7 +19,7 @@ export const EXPERIENCES: Experience[] = [
     points: [
       "Conception et développement d'applications web (Angular, Next.js, Node.js, TypeScript).",
       "Création de Kore A11Y, une bibliothèque de composants React et Next.js accessibles et réutilisables.",
-      "Mise en ligne d'URL Shortener (Node.js, Express, Prisma, PostgreSQL) et de Mini Dashboard (Angular).",
+      "Réalisation d'URL Shortener (Node.js, Express, Prisma, PostgreSQL) et mise en ligne d'une première version de Mini Dashboard (Angular).",
     ],
   },
   {
@@ -31,7 +31,7 @@ export const EXPERIENCES: Experience[] = [
     points: [
       "Intégration web et design system : interfaces responsives en HTML, CSS, SCSS, PHP et Angular.",
       "Mission au forfait pour un éditeur de logiciels : taux de conformité RGAA passé de 30 % à 62 %, reprise autonome d'un code inconnu, refonte de pages selon les recommandations d'accessibilité, suivi des tickets avec le client.",
-      "Refonte du site d'une mairie sous WordPress : intégration sur mesure et mise aux normes d'accessibilité, taux de conformité final de 81 %.",
+      "Refonte du site d'une mairie sous WordPress : intégration sur mesure et amélioration de l'accessibilité, taux de conformité final de 81 %.",
       "Mission data pour un client de la grande distribution : automatisation de flux avec Google Apps Script, consolidation de données dans Google Sheets, tableaux de bord de suivi.",
       "Maintenance de sites WordPress et automatisation de tâches.",
     ],
@@ -53,7 +53,7 @@ export const FORMATIONS: Formation[] = [
 export const COMPETENCES: { domaine: string; liste: string }[] = [
   { domaine: "Front-end", liste: "HTML, CSS, SCSS, JavaScript, TypeScript, Angular, React, Next.js, Astro, responsive design" },
   { domaine: "Back-end", liste: "PHP, SQL, Node.js, Express, API REST" },
-  { domaine: "Accessibilité et qualité", liste: "RGAA, WCAG, corrections et refontes conformes, ESLint, jsx-a11y, SEO" },
+  { domaine: "Accessibilité et qualité", liste: "RGAA, WCAG, corrections et refontes plus accessibles, ESLint, jsx-a11y, SEO" },
   { domaine: "Outils", liste: "Git, Figma, Redmine, WordPress, outils d'IA générative" },
   { domaine: "Notions", liste: "Java, Python (bases)" },
 ];

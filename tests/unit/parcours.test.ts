@@ -7,6 +7,13 @@ const load = async () => (await renderPage(Parcours)).window.document;
 const text = (doc: Document) => doc.body.textContent?.replace(/\s+/g, " ") ?? "";
 
 describe("page Parcours", () => {
+  // Pourquoi : 62 % et 81 % ne sont pas une conformité totale ; URL Shortener n'a pas de démo en ligne.
+  it("ne promet pas une conformité totale et ne dit pas qu'URL Shortener est en ligne", async () => {
+    const t = text(await load());
+    expect(t).not.toMatch(/refontes? conformes|mise aux normes/i);
+    expect(t).not.toMatch(/mise en ligne d'URL Shortener/i);
+  });
+
   it("a une seule h1 « Parcours »", async () => {
     const doc = await load();
     expect([...doc.querySelectorAll("h1")].map((h) => h.textContent?.trim())).toEqual(["Parcours"]);
