@@ -129,6 +129,22 @@ export const PROJETS: Projet[] = [
     ],
     demo: "https://dashboard-pp-nine.vercel.app",
     code: "https://github.com/ItsLok0/Mini-Dashboard",
+    captures: [
+      {
+        src: "/images/projets/mini-dashboard-bureau.webp",
+        alt: "Page Météo de Mini Dashboard sur ordinateur, en mode sombre : température et ciel couvert à Lille, puis les prévisions toutes les trois heures.",
+        largeur: 1400,
+        hauteur: 1113,
+        legende: "Page Météo sur ordinateur, mode sombre",
+      },
+      {
+        src: "/images/projets/mini-dashboard-mobile.webp",
+        alt: "Page Météo de Mini Dashboard sur mobile, en mode sombre : champ de recherche d'une ville, météo de Lille et début des prévisions.",
+        largeur: 751,
+        hauteur: 1218,
+        legende: "Page Météo sur mobile",
+      },
+    ],
   },
 ];
 
