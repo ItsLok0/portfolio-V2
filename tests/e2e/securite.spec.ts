@@ -1,3 +1,4 @@
+import { choisir } from "./apparence";
 import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/parcours/", "/projets/", "/projets/kore-a11y/", "/contact/", "/page-inexistante/"];
@@ -38,7 +39,7 @@ for (const path of PAGES) {
       if (new URL(r.url()).origin !== new URL(baseURL ?? "http://localhost:4321").origin) tierces.push(r.url());
     });
     await page.goto(path);
-    await page.getByLabel("Affichage").selectOption("sombre"); // le script du thème doit fonctionner sous CSP
+    await choisir(page, { mode: "sombre" }); // le script du thème doit fonctionner sous CSP
     await expect(page.locator("html")).toHaveAttribute("data-mode", "sombre");
     expect(violations).toEqual([]);
     expect(tierces).toEqual([]);

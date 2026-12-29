@@ -40,4 +40,30 @@ export function initThemeSwitcher(): void {
   };
   themeSelect.addEventListener("change", save);
   modeSelect.addEventListener("change", save);
+  initAppearancePanel(box);
+}
+
+/** Grand format : le bouton « Apparence » ouvre ou ferme les deux listes. Échap et clic extérieur ferment. */
+function initAppearancePanel(box: HTMLElement): void {
+  const button = box.querySelector<HTMLButtonElement>(".apparence-toggle");
+  const panel = box.querySelector<HTMLElement>(".apparence-panel");
+  if (!button || !panel) return;
+  const set = (open: boolean) => {
+    button.setAttribute("aria-expanded", String(open));
+    panel.toggleAttribute("data-open", open);
+  };
+  button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      set(false);
+      button.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target instanceof Node && !box.contains(e.target)) set(false);
+  });
+  // Sortir du panneau au clavier le referme.
+  box.addEventListener("focusout", (e) => {
+    if (e.relatedTarget instanceof Node && !box.contains(e.relatedTarget)) set(false);
+  });
 }

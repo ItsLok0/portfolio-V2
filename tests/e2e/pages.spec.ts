@@ -1,3 +1,4 @@
+import { choisir } from "./apparence";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -8,7 +9,7 @@ for (const path of PAGES) {
   for (const mode of ["clair", "sombre"]) {
     test(`${path} : axe sans violation en ${mode}`, async ({ page }) => {
       await page.goto(path);
-      await page.getByLabel("Affichage").selectOption(mode);
+      await choisir(page, { mode: mode });
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
     });
