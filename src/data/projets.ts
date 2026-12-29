@@ -82,6 +82,22 @@ export const PROJETS: Projet[] = [
     ],
     demo: "https://kore-a11y-pierre.vercel.app/",
     code: "https://github.com/ItsLok0/Kore-A11y",
+    captures: [
+      {
+        src: "/images/projets/kore-a11y-bureau.webp",
+        alt: "Démo de Kore A11Y sur ordinateur : section « Bibliothèque d'Atomes » avec quatre composants, un bouton, un champ de saisie, une case à cocher et des badges d'état.",
+        largeur: 1280,
+        hauteur: 800,
+        legende: "Composants de base sur ordinateur",
+      },
+      {
+        src: "/images/projets/kore-a11y-mobile.webp",
+        alt: "Démo de Kore A11Y sur mobile : section « Bibliothèque d'Atomes » avec les composants Button et Input les uns sous les autres.",
+        largeur: 780,
+        hauteur: 1688,
+        legende: "Composants de base sur mobile",
+      },
+    ],
   },
   {
     slug: "url-shortener",
