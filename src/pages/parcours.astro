@@ -21,6 +21,11 @@ const mois = (iso: string) => {
       accessibilité numérique (RGAA, WCAG) et travail en équipe agile. Je recherche un poste de
       développeur web en CDI, à Lille ou en télétravail.
     </p>
+    <p class="cv">
+      <a class="button" href="/cv/Pierre_Parent_CV.pdf" download>
+        Télécharger mon CV <span class="format">(PDF, 1 page, 70 Ko)</span>
+      </a>
+    </p>
 
     <section aria-labelledby="titre-experiences">
       <h2 id="titre-experiences">Expériences</h2>
@@ -75,7 +80,15 @@ const mois = (iso: string) => {
 <style>
   .page { padding-block: clamp(2.5rem, 6vw, 4rem); }
   h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
-  .intro { max-width: 65ch; color: var(--muted); font-size: 1.1rem; margin: 0 0 2.5rem; }
+  .intro { max-width: 65ch; color: var(--muted); font-size: 1.1rem; margin: 0 0 1.5rem; }
+  .cv { margin: 0 0 2.5rem; }
+  .button {
+    display: inline-flex; align-items: center; gap: 0.5ch; min-height: 44px; padding: 0.6rem 1.25rem;
+    border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600;
+    text-decoration: none;
+  }
+  .button:hover { text-decoration: underline; }
+  .format { font-weight: 400; }
   section { margin-block: 0 2.5rem; }
   h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 1.25rem; }
   .timeline, .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }

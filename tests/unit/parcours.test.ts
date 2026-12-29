@@ -14,6 +14,13 @@ describe("page Parcours", () => {
     expect(t).not.toMatch(/mise en ligne d'URL Shortener/i);
   });
 
+  it("propose le CV en PDF, avec son format et son poids", async () => {
+    const lien = (await load()).querySelector<HTMLAnchorElement>('a[href="/cv/Pierre_Parent_CV.pdf"]');
+    expect(lien).not.toBeNull();
+    expect(lien!.hasAttribute("download")).toBe(true);
+    expect(lien!.textContent).toMatch(/Télécharger mon CV.*PDF/s);
+  });
+
   it("a une seule h1 « Parcours »", async () => {
     const doc = await load();
     expect([...doc.querySelectorAll("h1")].map((h) => h.textContent?.trim())).toEqual(["Parcours"]);
@@ -57,11 +64,6 @@ describe("page Parcours", () => {
       "Licence professionnelle DA2I",
       "BTS SIO, option SLAM",
     ]);
-  });
-
-  it("ne propose pas encore de téléchargement du CV", async () => {
-    const doc = await load();
-    expect(doc.querySelector('a[href$=".pdf"]')).toBeNull();
   });
 
   it("garde une hiérarchie de titres sans saut", async () => {
