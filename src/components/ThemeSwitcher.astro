@@ -3,6 +3,9 @@ import { MODES, THEMES } from "../config";
 ---
 <!-- Masqué sans JavaScript : sans script, les choix ne pourraient pas s'appliquer. -->
 <div class="switcher" data-theme-switcher hidden>
+  <!-- Grand format : un seul bouton ouvre les deux choix. Petit format : ils restent dans le menu. -->
+  <button type="button" class="apparence-toggle" aria-expanded="false" aria-controls="panneau-apparence">Apparence</button>
+  <div class="apparence-panel" id="panneau-apparence">
   <div class="field">
     <label for="choix-theme">Thème</label>
     <select id="choix-theme" name="theme">
@@ -15,6 +18,7 @@ import { MODES, THEMES } from "../config";
       {MODES.map((m) => <option value={m.value}>{m.label}</option>)}
     </select>
   </div>
+  </div>
 </div>
 
 <script>
@@ -23,7 +27,41 @@ import { MODES, THEMES } from "../config";
 </script>
 
 <style>
-  .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; position: relative; }
+  .apparence-panel { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .apparence-toggle { display: none; }
+  /* Grand format : bouton unique, les deux listes s'ouvrent dans une fenêtre sous le bouton. */
+  @media (min-width: 48em) {
+    .apparence-toggle {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1rem;
+      border: 1px solid var(--muted);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .apparence-toggle:hover { border-color: var(--ink); }
+    .apparence-panel {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      z-index: 20;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      padding: 1rem;
+      min-width: 16rem;
+      border: 1px solid var(--muted);
+      border-radius: 1rem;
+      background: var(--bg);
+    }
+    .apparence-panel:not([data-open]) { display: none; }
+    .field { justify-content: space-between; }
+  }
   .switcher[hidden] { display: none; }
   /* Avec JavaScript, affiché dès le premier rendu (classe posée par theme-init.js). */
   :global(html.js) .switcher[hidden] { display: flex; }

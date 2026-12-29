@@ -1,3 +1,4 @@
+import { choisir } from "./apparence";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -37,8 +38,7 @@ for (const theme of THEMES) {
   for (const mode of ["clair", "sombre"]) {
     test(`axe sans violation : ${theme} ${mode}`, async ({ page }) => {
       await page.goto("/");
-      await page.getByLabel("Thème").selectOption(theme);
-      await page.getByLabel("Affichage").selectOption(mode);
+      await choisir(page, { theme, mode });
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await expect(page.locator("html")).toHaveAttribute("data-mode", mode);
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
@@ -49,8 +49,7 @@ for (const theme of THEMES) {
 
 test("le choix de thème est mémorisé d'une page à l'autre", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("Thème").selectOption("sauge");
-  await page.getByLabel("Affichage").selectOption("sombre");
+  await choisir(page, { theme: "sauge", mode: "sombre" });
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "sauge");
   await expect(page.locator("html")).toHaveAttribute("data-mode", "sombre");
@@ -87,6 +86,7 @@ test.describe("sans JavaScript", () => {
 // Non-régression : la flèche native débordait du champ (Safari). Les listes sont dessinées en CSS.
 test("les listes du header ont une flèche dessinée, centrée, avec une marge à droite", async ({ page }) => {
   await page.goto("/");
+  await choisir(page, {}); // ouvre le bouton « Apparence » en grand format
   for (const name of ["Thème", "Affichage"]) {
     const s = await page.getByLabel(name).evaluate((el) => {
       const c = getComputedStyle(el);
@@ -213,3 +213,27 @@ for (const taille of [
     await ctx.close();
   });
 }
+
+// Pourquoi : sur ordinateur, Thème et Affichage sont regroupés sous un seul bouton (clavier, WCAG 2.1.1, 4.1.2).
+test("grand format : un seul bouton Apparence ouvre les deux listes, Échap les ferme", async ({ page }) => {
+  await page.goto("/");
+  const bouton = page.getByRole("button", { name: "Apparence" });
+  await expect(bouton).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByLabel("Thème")).toBeHidden();
+  await bouton.click();
+  await expect(bouton).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByLabel("Thème")).toBeVisible();
+  await expect(page.getByLabel("Affichage")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(bouton).toHaveAttribute("aria-expanded", "false");
+  await expect(bouton).toBeFocused();
+  await expect(page.getByLabel("Thème")).toBeHidden();
+});
+
+test("petit format : pas de bouton Apparence, les listes restent dans le menu", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Apparence" })).toBeHidden();
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByLabel("Thème")).toBeVisible();
+});
